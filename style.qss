@@ -1,0 +1,242 @@
+/* 主窗口样式 */
+QWidget {
+    background-color: #f5f5f5;
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    font-size: 10pt;
+}
+
+/* 分组框样式 */
+QGroupBox {
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    margin-top: 12px;
+    padding: 15px;
+    font-weight: bold;
+    color: #333333;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 5px 10px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 4px;
+    left: 10px;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: bold;
+    min-width: 80px;
+    min-height: 32px;
+}
+
+QPushButton:hover {
+    background-color: #45a049;
+}
+
+QPushButton:pressed {
+    background-color: #3d8b40;
+}
+
+QPushButton:disabled {
+    background-color: #cccccc;
+    color: #666666;
+}
+
+/* 特殊按钮样式 - 断开/停止按钮 */
+QPushButton[objectName="disconnectButton"],
+QPushButton[text*="断开"],
+QPushButton[text*="关闭"] {
+    background-color: #f44336;
+}
+
+QPushButton[objectName="disconnectButton"]:hover,
+QPushButton[text*="断开"]:hover,
+QPushButton[text*="关闭"]:hover {
+    background-color: #da190b;
+}
+
+/* 刷新按钮样式 */
+QPushButton[objectName="refreshButton"],
+QPushButton[text*="刷新"] {
+    background-color: #2196F3;
+    min-width: 60px;
+}
+
+QPushButton[objectName="refreshButton"]:hover,
+QPushButton[text*="刷新"]:hover {
+    background-color: #0b7dda;
+}
+
+/* 浏览按钮样式 */
+QPushButton[text*="浏览"] {
+    background-color: #FF9800;
+    min-width: 60px;
+}
+
+QPushButton[text*="浏览"]:hover {
+    background-color: #e68900;
+}
+
+/* 测试按钮样式 */
+QPushButton[objectName="testButton"],
+QPushButton[text*="测试"] {
+    background-color: #9C27B0;
+    min-width: 100px;
+}
+
+QPushButton[objectName="testButton"]:hover,
+QPushButton[text*="测试"]:hover {
+    background-color: #7B1FA2;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #333333;
+    background-color: transparent;
+    padding: 2px;
+}
+
+QLabel[objectName="videoLabel"] {
+    background-color: #000000;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 12pt;
+}
+
+QLabel[objectName="statusLabel"] {
+    color: #666666;
+    font-style: italic;
+    padding: 5px;
+}
+
+/* 输入框样式 */
+QLineEdit, QComboBox {
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 6px;
+    color: #333333;
+    selection-background-color: #4CAF50;
+}
+
+QLineEdit:focus, QComboBox:focus {
+    border: 2px solid #4CAF50;
+}
+
+QLineEdit:disabled, QComboBox:disabled {
+    background-color: #f0f0f0;
+    color: #999999;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    min-height: 28px;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 25px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #666666;
+    margin-right: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 2px solid #4CAF50;
+    selection-background-color: #4CAF50;
+    selection-color: white;
+    outline: none;
+}
+
+/* 单选按钮样式 */
+QRadioButton {
+    spacing: 8px;
+    color: #333333;
+}
+
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    border: 2px solid #999999;
+    background-color: #ffffff;
+}
+
+QRadioButton::indicator:checked {
+    background-color: #4CAF50;
+    border: 2px solid #4CAF50;
+}
+
+QRadioButton::indicator:hover {
+    border: 2px solid #4CAF50;
+}
+
+QRadioButton::indicator:checked:hover {
+    background-color: #45a049;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background-color: #f0f0f0;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #cccccc;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #999999;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #f0f0f0;
+    height: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #cccccc;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #999999;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* 工具提示样式 */
+QToolTip {
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #4CAF50;
+    border-radius: 4px;
+    padding: 5px;
+}
