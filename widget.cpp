@@ -502,9 +502,9 @@ void Widget::onHandKeypoints(const QString &data)
     uint16_t ringPwm = static_cast<uint16_t>(500 + (ring * 2000));
     uint16_t pinkyPwm = static_cast<uint16_t>(500 + (pinky * 2000));
     
-    // 限制范围到800-2200以确保安全
+    // 限制范围到500-2500 (解除限制)
     auto clamp = [](uint16_t val) -> uint16_t {
-        return qBound<uint16_t>(800, val, 2200);
+        return qBound<uint16_t>(500, val, 2500);
     };
     
     thumbPwm = clamp(thumbPwm);
@@ -658,7 +658,7 @@ void Widget::onSendCustomData()
     bool ok = false;
     QString input = QInputDialog::getText(this, 
         QStringLiteral("自定义脉宽测试"),
-        QStringLiteral("请输入5个脉宽值（范围800-2200），用逗号分隔：\n格式：拇指,食指,中指,无名指,小指\n例如：1500,1500,1500,1500,1500"),
+        QStringLiteral("请输入5个脉宽值（范围500-2500），用逗号分隔：\n格式：拇指,食指,中指,无名指,小指\n例如：1500,1500,1500,1500,1500"),
         QLineEdit::Normal,
         QStringLiteral("1500,1500,1500,1500,1500"),
         &ok);
@@ -676,9 +676,9 @@ void Widget::onSendCustomData()
     for (int i = 0; i < 5; i++) {
         bool parseOk = false;
         int val = parts[i].trimmed().toInt(&parseOk);
-        if (!parseOk || val < 800 || val > 2200) {
+        if (!parseOk || val < 500 || val > 2500) {
             QMessageBox::warning(this, QStringLiteral("错误"), 
-                               QStringLiteral("第%1个值无效，范围应为800-2200").arg(i+1));
+                               QStringLiteral("第%1个值无效，范围应为500-2500").arg(i+1));
             return;
         }
         pwms.push_back(static_cast<uint16_t>(val));
